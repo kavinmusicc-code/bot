@@ -27,12 +27,9 @@
       --text-muted: #68738a;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
       --success: #22c55e;
       --success-soft: rgba(34, 197, 94, 0.12);
-      --warning: #eab308;
       --warning-soft: rgba(234, 179, 8, 0.12);
-      --danger: #ef4444;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -61,7 +58,6 @@
       align-items: center;
     }
 
-    /* Subtle custom scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -99,7 +95,6 @@
       min-width: 0;
     }
 
-    /* Left Inspector Sidebar */
     .sidebar {
       padding: 18px;
       display: flex;
@@ -219,7 +214,6 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    /* Main Conversation Stage */
     .stage {
       display: flex;
       flex-direction: column;
@@ -338,7 +332,6 @@
       align-items: center;
     }
 
-    /* Message Stream */
     .stream {
       flex: 1;
       overflow-y: auto;
@@ -430,7 +423,6 @@
       color: var(--text-primary);
     }
 
-    /* Quick Prompt Bar */
     .prompt-strip {
       padding: 0 20px 10px;
       display: flex;
@@ -456,7 +448,6 @@
       background: var(--surface-2);
     }
 
-    /* Composer Dock */
     .dock {
       padding: 12px 20px 16px;
       border-top: 1px solid var(--border-subtle);
@@ -521,7 +512,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Config Modal / Drawer */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -657,19 +647,19 @@
             <span class="brand-mark" aria-hidden="true"></span>
             <span class="brand-name">Bot Studio</span>
           </div>
-          <span class="build-badge">v2.0</span>
+          <span class="build-badge">v2.1</span>
         </div>
 
         <div class="section-block">
           <div class="section-title">Runtime Telemetry</div>
           <div class="spec-list">
             <div class="spec-item">
-              <span class="spec-key">Transport</span>
-              <span class="spec-val" id="transportVal">Local Preview</span>
+              <span class="spec-key">Focus</span>
+              <span class="spec-val">Frontend First</span>
             </div>
             <div class="spec-item">
-              <span class="spec-key">Profile</span>
-              <span class="spec-val" id="profileVal">Balanced</span>
+              <span class="spec-key">Backend</span>
+              <span class="spec-val">Coming Soon</span>
             </div>
             <div class="spec-item">
               <span class="spec-key">Messages</span>
@@ -699,8 +689,8 @@
 
       <div class="sidebar-actions">
         <button type="button" class="btn-full" id="openConfigBtn">
-          <span>API Endpoint Config</span>
-          <span>Configure</span>
+          <span>Backend Roadmap</span>
+          <span>Soon</span>
         </button>
         <button type="button" class="btn-full" id="exportMdBtn">
           <span>Export Transcript</span>
@@ -714,9 +704,9 @@
         <div class="stage-status">
           <span class="mode-pill standby" id="statusBadge">
             <span class="status-indicator"></span>
-            <span id="statusText">Standby • Preview</span>
+            <span id="statusText">Frontend Active • Backend Soon</span>
           </span>
-          <span class="endpoint-readout" id="endpointPreview">No external API endpoint configured</span>
+          <span class="endpoint-readout" id="endpointPreview">Working on UI first — backend integration starting soon</span>
         </div>
 
         <div class="header-controls">
@@ -727,9 +717,9 @@
       <div class="stream" id="stream" role="log" aria-live="polite"></div>
 
       <div class="prompt-strip" id="promptStrip">
-        <button type="button" class="preset-chip" data-prompt="Summarize the current architecture and next milestones.">Architecture summary</button>
-        <button type="button" class="preset-chip" data-prompt="Design a clean REST contract for /chat with error handling.">API contract</button>
-        <button type="button" class="preset-chip" data-prompt="List edge cases to test before production release.">QA checklist</button>
+        <button type="button" class="preset-chip" data-prompt="Show current UI polish checklist.">UI polish</button>
+        <button type="button" class="preset-chip" data-prompt="What is the upcoming backend plan?">Backend soon</button>
+        <button type="button" class="preset-chip" data-prompt="Check layout and responsiveness details.">Layout check</button>
       </div>
 
       <div class="dock">
@@ -739,7 +729,7 @@
               id="promptInput"
               class="composer-textarea"
               rows="1"
-              placeholder="Message assistant... (Enter to send, Shift+Enter for new line)"
+              placeholder="Test frontend UI... (Enter to send, Shift+Enter for new line)"
             ></textarea>
             <button type="submit" class="btn-send" id="sendBtn">Send</button>
           </div>
@@ -752,21 +742,25 @@
     </main>
   </div>
 
-  <!-- Backend API Configuration Modal -->
+  <!-- Backend Status & Optional Endpoint Modal -->
   <div class="backdrop" id="configBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalTitle">Backend Endpoint Settings</h3>
+        <h3 id="modalTitle">Frontend & Backend Status</h3>
         <button type="button" class="btn-compact" id="closeConfigBtn">Close</button>
       </div>
 
+      <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 14px;">
+        Active work is focused on the frontend experience. Backend integration is coming soon and will be started as soon as possible.
+      </p>
+
       <div class="field">
-        <label for="apiUrlInput">Chat Endpoint URL (POST JSON: { "message": "..." })</label>
-        <input type="url" id="apiUrlInput" placeholder="https://your-backend.example.com/chat" />
+        <label for="apiUrlInput">Optional Backend Endpoint (When Ready)</label>
+        <input type="url" id="apiUrlInput" placeholder="Coming soon — leave empty while focusing on frontend" />
       </div>
 
       <div class="field">
-        <label for="profileSelect">Response Profile</label>
+        <label for="profileSelect">Preview Response Style</label>
         <select id="profileSelect">
           <option value="Balanced">Balanced</option>
           <option value="Concise">Concise</option>
@@ -776,7 +770,7 @@
 
       <div class="modal-actions">
         <button type="button" class="btn-compact" id="clearApiBtn">Clear URL</button>
-        <button type="button" class="btn-primary-solid" id="saveConfigBtn">Save Settings</button>
+        <button type="button" class="btn-primary-solid" id="saveConfigBtn">Save</button>
       </div>
     </div>
   </div>
@@ -797,9 +791,6 @@
     const charCountEl = document.getElementById("charCount");
     const countValEl = document.getElementById("countVal");
     const tokenValEl = document.getElementById("tokenVal");
-    const transportValEl = document.getElementById("transportVal");
-    const profileValEl = document.getElementById("profileVal");
-    const statusBadgeEl = document.getElementById("statusBadge");
     const statusTextEl = document.getElementById("statusText");
     const endpointPreviewEl = document.getElementById("endpointPreview");
     const exportMdBtn = document.getElementById("exportMdBtn");
@@ -856,7 +847,7 @@
           id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
           role: "assistant",
           author: "Assistant",
-          text: "Workbench initialized. Configure a backend POST endpoint in settings to connect live model execution, or test prompts in preview mode.",
+          text: "We are actively building and refining this frontend first. Backend work is coming soon and will kick off as soon as possible.",
           time: new Date().toISOString()
         }
       ];
@@ -878,18 +869,13 @@
       const estTokens = Math.max(1, Math.round(totalChars / 4));
       countValEl.textContent = String(messages.length);
       tokenValEl.textContent = `~${estTokens}`;
-      profileValEl.textContent = config.profile;
 
       if (config.apiUrl) {
-        transportValEl.textContent = "HTTP POST";
-        statusBadgeEl.classList.remove("standby");
-        statusTextEl.textContent = "Connected";
+        statusTextEl.textContent = "Endpoint Linked";
         endpointPreviewEl.textContent = config.apiUrl;
       } else {
-        transportValEl.textContent = "Local Preview";
-        statusBadgeEl.classList.add("standby");
-        statusTextEl.textContent = "Standby • Preview";
-        endpointPreviewEl.textContent = "No external API endpoint configured";
+        statusTextEl.textContent = "Frontend Focus • Backend Soon";
+        endpointPreviewEl.textContent = "Work in progress — backend work starting soon";
       }
     }
 
@@ -923,7 +909,7 @@
               <span class="author-tag">Assistant</span>
               <span>Processing</span>
             </div>
-            <div class="bubble">Generating response...</div>
+            <div class="bubble">Updating UI preview...</div>
           </article>
         `;
       }
@@ -942,8 +928,8 @@
 
     async function fetchBotReply(userPrompt) {
       if (!config.apiUrl) {
-        await new Promise((r) => setTimeout(r, 220));
-        return `[${config.profile} Preview] Received: "${userPrompt}"\n\nNo backend endpoint is set yet. Open "API Endpoint Config" to connect your live service.`;
+        await new Promise((r) => setTimeout(r, 200));
+        return `Logged: "${userPrompt}"\n\nWe are actively working on this frontend right now, and backend work will start soon. Right now, our main focus is on the frontend.`;
       }
 
       const controller = new AbortController();
@@ -961,7 +947,7 @@
         const data = await res.json();
         return data.reply ?? data.response ?? data.message ?? JSON.stringify(data, null, 2);
       } catch (err) {
-        return `Request failed (${err.name === "AbortError" ? "Timeout" : err.message}). Check endpoint CORS and availability.`;
+        return `Request failed (${err.name === "AbortError" ? "Timeout" : err.message}). Backend is coming soon — check endpoint or try again later.`;
       } finally {
         clearTimeout(timer);
       }
@@ -1055,7 +1041,6 @@
       showToast("Transcript exported (.md)");
     });
 
-    // Config Modal handlers
     openConfigBtn.addEventListener("click", () => {
       apiUrlInput.value = config.apiUrl;
       profileSelect.value = config.profile;
