@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#040508" />
-  <title>APEX BOT // Auto-Trade & AI Command</title>
+  <meta name="theme-color" content="#06080f" />
+  <title>VECTRA // AI & Auto-Trade Studio</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -13,26 +13,27 @@
     }
 
     :root {
-      --bg-void: #040508;
-      --bg-card: rgba(11, 14, 22, 0.88);
-      --bg-tile: rgba(255, 255, 255, 0.03);
-      --bg-tile-hover: rgba(255, 255, 255, 0.065);
-      --line-dim: rgba(255, 255, 255, 0.08);
-      --line-bright: rgba(244, 63, 94, 0.45);
-      --line-cyan: rgba(34, 211, 238, 0.4);
-      --ink-main: #f8fafc;
-      --ink-sub: #94a3b8;
-      --ink-faint: #64748b;
-      --crimson: #f43f5e;
-      --crimson-dark: #be123c;
-      --cyan: #22d3ee;
+      --bg: #06080f;
+      --surface: rgba(13, 17, 29, 0.86);
+      --surface-soft: rgba(255, 255, 255, 0.032);
+      --surface-hover: rgba(255, 255, 255, 0.068);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --focus: #60a5fa;
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+      --text-mute: #64748b;
+      --brand: #2563eb;
+      --brand-hover: #1d4ed8;
+      --accent-rose: #f43f5e;
       --amber: #f59e0b;
       --emerald: #10b981;
-      --radius-xl: 18px;
-      --radius-md: 11px;
-      --radius-sm: 7px;
-      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --r-xl: 18px;
+      --r-lg: 14px;
+      --r-md: 10px;
+      --r-sm: 8px;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     html, body {
@@ -42,62 +43,47 @@
 
     body {
       min-height: 100vh;
-      font-family: var(--sans);
+      font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
-      color: var(--ink-main);
-      background-color: var(--bg-void);
+      color: var(--text);
+      background-color: var(--bg);
       background-image:
-        radial-gradient(860px 460px at 10% 6%, rgba(244, 63, 94, 0.14), transparent 62%),
-        radial-gradient(780px 440px at 90% 12%, rgba(34, 211, 238, 0.11), transparent 62%),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        radial-gradient(920px 480px at 14% 6%, rgba(37, 99, 235, 0.16), transparent 62%),
+        radial-gradient(820px 460px at 88% 10%, rgba(244, 63, 94, 0.11), transparent 62%);
       padding: 16px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(244, 63, 94, 0.28);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(244, 63, 94, 0.48);
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
 
-    .console {
+    .app-shell {
       width: 100%;
-      max-width: 1220px;
-      height: min(91vh, 880px);
+      max-width: 1240px;
+      height: min(92vh, 880px);
       min-height: 590px;
       display: grid;
-      grid-template-columns: 304px minmax(0, 1fr);
+      grid-template-columns: 296px minmax(0, 1fr);
       gap: 14px;
     }
 
-    .frame {
-      background: var(--bg-card);
+    .card {
+      background: var(--surface);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--line-dim);
-      border-radius: var(--radius-xl);
-      box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       min-width: 0;
     }
 
-    /* Left Tactical Rail */
-    .rail {
+    /* Left Rail */
+    .sidebar {
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -106,169 +92,255 @@
       overflow-y: auto;
     }
 
-    .rail-head {
+    .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--line-dim);
+      border-bottom: 1px solid var(--border);
     }
 
-    .brand {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .sigil {
+    .brand-mark {
       width: 30px;
       height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(245, 158, 11, 0.16));
-      border: 1px solid var(--line-bright);
+      border-radius: var(--r-sm);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(244, 63, 94, 0.25));
+      border: 1px solid rgba(147, 197, 253, 0.35);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(244, 63, 94, 0.25);
       flex-shrink: 0;
     }
 
-    .sigil::after {
-      content: "";
-      width: 0;
-      height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-bottom: 11px solid #fb7185;
+    .brand-mark svg {
+      width: 16px;
+      height: 16px;
+      color: #e2e8f0;
     }
 
-    .brand-title {
-      font-family: var(--mono);
+    .brand-name {
+      font-family: var(--font-mono);
       font-size: 0.92rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
+    }
+
+    .pill-soon {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      flex-shrink: 0;
+    }
+
+    .group {
+      margin-top: 14px;
+    }
+
+    .group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-mute);
+      margin-bottom: 8px;
+    }
+
+    .profile-card {
+      padding: 11px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .avatar-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .tag-soon {
-      font-family: var(--mono);
-      font-size: 0.66rem;
+    .profile-sub {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .google-btn {
+      width: 100%;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: var(--r-md);
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      padding: 3px 7px;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .google-btn:hover {
+      background: #f1f5f9;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .google-btn:active {
+      transform: translateY(1px);
+    }
+
+    .google-btn svg {
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
-    .block {
-      margin-top: 14px;
-    }
-
-    .block-label {
-      font-family: var(--mono);
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      margin-bottom: 8px;
-    }
-
-    .kv-list {
+    .stat-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .kv-row {
+    .stat-row {
       padding: 9px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-tile);
-      border: 1px solid var(--line-dim);
+      border-radius: var(--r-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
     }
 
-    .kv-k {
-      color: var(--ink-sub);
-    }
-
-    .kv-v {
-      font-family: var(--mono);
-      font-size: 0.74rem;
+    .stat-k { color: var(--text-dim); }
+    .stat-v {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
       font-variant-numeric: tabular-nums;
-      color: var(--ink-main);
-      white-space: nowrap;
+      color: var(--text);
     }
+    .stat-v.amber { color: #fcd34d; }
+    .stat-v.rose { color: #fda4af; }
 
-    .kv-v.warn {
-      color: #fcd34d;
-    }
-
-    .kv-v.cyan {
-      color: #67e8f9;
-    }
-
-    .switch-box {
+    .trade-box {
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-sm);
       background: rgba(244, 63, 94, 0.06);
       border: 1px solid rgba(244, 63, 94, 0.24);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
     }
 
-    .switch-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fda4af;
+    .trade-title { font-size: 0.78rem; font-weight: 700; color: #fecdd3; }
+    .trade-sub { font-size: 0.69rem; color: var(--text-dim); }
+
+    button {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
     }
 
-    .switch-sub {
+    button:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    button:active { transform: translateY(1px); }
+
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .mode-switch {
+      font-family: var(--font-mono);
       font-size: 0.69rem;
-      color: var(--ink-sub);
-    }
-
-    .toggle-btn {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
       padding: 5px 9px;
       border-radius: 6px;
       background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.32);
       color: #fde047;
     }
 
-    .toggle-btn.armed {
-      background: rgba(244, 63, 94, 0.25);
-      border-color: rgba(251, 113, 133, 0.65);
+    .mode-switch.sim {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(251, 113, 133, 0.55);
       color: #fecdd3;
     }
 
-    .rail-foot {
+    .rail-footer {
       padding-top: 12px;
-      border-top: 1px solid var(--line-dim);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      border-top: 1px solid var(--border);
     }
 
-    /* Main Terminal & Chat Stage */
+    .btn-wide {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Main Stage */
     .stage {
       display: flex;
       flex-direction: column;
@@ -276,10 +348,10 @@
       min-width: 0;
     }
 
-    .stage-top {
+    .stage-header {
       min-height: 58px;
       padding: 10px 18px;
-      border-bottom: 1px solid var(--line-dim);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -287,94 +359,74 @@
       flex-shrink: 0;
     }
 
-    .status-cluster {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .pulse-badge {
+    .status-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 5px 11px;
       border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 0.71rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.38);
-      color: #fda4af;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
       white-space: nowrap;
     }
 
-    .pulse-dot {
+    .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson);
+      background: #60a5fa;
     }
 
-    .sub-status {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--ink-sub);
+    .header-note {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
-    button {
-      font-family: var(--sans);
-      font-weight: 600;
-      color: var(--ink-main);
-      background: var(--bg-tile);
-      border: 1px solid var(--line-dim);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    button:hover {
-      background: var(--bg-tile-hover);
-      border-color: rgba(255, 255, 255, 0.22);
+    .profile-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      color: var(--text);
     }
 
-    button:active {
-      transform: translateY(1px);
+    .profile-icon-btn svg {
+      width: 17px;
+      height: 17px;
     }
 
-    button:focus-visible,
-    textarea:focus-visible,
-    input:focus-visible {
-      outline: 2px solid var(--line-cyan);
-      outline-offset: 2px;
-    }
-
-    .btn-sm {
+    .btn-ghost {
       padding: 6px 11px;
       font-size: 0.76rem;
-      color: var(--ink-sub);
+      color: var(--text-dim);
     }
 
-    .btn-sm:hover {
-      color: var(--ink-main);
-    }
+    .btn-ghost:hover { color: var(--text); }
 
-    .btn-block {
-      width: 100%;
-      padding: 8px 12px;
-      font-size: 0.79rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .feed {
+    .stream {
       flex: 1;
       overflow-y: auto;
       padding: 20px 22px;
@@ -390,58 +442,46 @@
       gap: 5px;
     }
 
-    .msg.bot {
-      align-self: flex-start;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-    }
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; }
 
     .msg-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.69rem;
-      color: var(--ink-faint);
+      color: var(--text-mute);
       padding: 0 4px;
       font-variant-numeric: tabular-nums;
     }
 
-    .msg.user .msg-meta {
-      justify-content: flex-end;
-    }
+    .msg.user .msg-meta { justify-content: flex-end; }
+    .msg-who { font-weight: 700; color: var(--text-dim); }
 
-    .msg-role {
-      font-weight: 700;
-      color: var(--ink-sub);
-    }
-
-    .msg-body {
+    .bubble {
       padding: 13px 16px;
-      border-radius: 13px;
+      border-radius: 14px;
       font-size: 0.92rem;
       line-height: 1.56;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .msg.bot .msg-body {
-      background: var(--bg-tile);
-      border: 1px solid var(--line-dim);
-      border-left: 3px solid var(--crimson);
+    .msg.bot .bubble {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-top-left-radius: 4px;
     }
 
-    .msg.user .msg-body {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(190, 18, 60, 0.22));
-      border: 1px solid rgba(251, 113, 133, 0.45);
+    .msg.user .bubble {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(29, 78, 216, 0.28));
+      border: 1px solid rgba(147, 197, 253, 0.42);
       border-top-right-radius: 4px;
       color: #ffffff;
     }
 
-    .msg-foot {
+    .bubble-bar {
       margin-top: 8px;
       padding-top: 6px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -449,21 +489,21 @@
       justify-content: flex-end;
     }
 
-    .copy-btn {
+    .copy-mini {
       background: transparent;
       border: none;
       padding: 2px 6px;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.68rem;
-      color: var(--ink-faint);
+      color: var(--text-mute);
     }
 
-    .copy-btn:hover {
-      color: var(--ink-main);
+    .copy-mini:hover {
       background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
     }
 
-    .quick-bar {
+    .suggestions {
       padding: 0 18px 10px;
       display: flex;
       gap: 7px;
@@ -472,41 +512,39 @@
     }
 
     .chip {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 5px 10px;
-      border-radius: 7px;
-      color: var(--ink-sub);
+      font-size: 0.74rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: var(--text-dim);
       background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--line-dim);
+      border: 1px solid var(--border);
     }
 
     .chip:hover {
-      color: #ffffff;
-      border-color: var(--line-bright);
-      background: rgba(244, 63, 94, 0.12);
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
     }
 
-    .input-zone {
+    .composer {
       padding: 12px 18px 16px;
-      border-top: 1px solid var(--line-dim);
-      background: rgba(4, 5, 8, 0.55);
+      border-top: 1px solid var(--border);
+      background: rgba(6, 8, 15, 0.5);
       flex-shrink: 0;
     }
 
-    .input-box {
+    .composer-box {
       display: flex;
       align-items: flex-end;
       gap: 10px;
       padding: 8px 8px 8px 14px;
-      border-radius: var(--radius-md);
-      background: #05070c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--r-md);
+      background: #05070d;
+      border: 1px solid var(--border-strong);
     }
 
-    .input-box:focus-within {
-      border-color: var(--line-bright);
-      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
+    .composer-box:focus-within {
+      border-color: var(--focus);
     }
 
     textarea {
@@ -517,58 +555,104 @@
       resize: none;
       border: none;
       background: transparent;
-      color: var(--ink-main);
-      font-family: var(--sans);
+      color: var(--text);
+      font-family: var(--font-sans);
       font-size: 0.92rem;
       line-height: 1.45;
       outline: none;
       padding: 4px 0;
     }
 
-    .btn-fire {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .btn-send {
       padding: 9px 18px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      border: 1px solid rgba(251, 113, 133, 0.5);
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
+      background: var(--brand);
+      border: 1px solid rgba(147, 197, 253, 0.35);
       color: #ffffff;
-      box-shadow: 0 4px 18px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.32);
     }
 
-    .btn-fire:hover {
-      background: linear-gradient(135deg, #f43f5e, #e11d48);
+    .btn-send:hover {
+      background: var(--brand-hover);
     }
 
-    .meta-line {
+    .composer-meta {
       margin-top: 7px;
       display: flex;
       justify-content: space-between;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.69rem;
-      color: var(--ink-faint);
+      color: var(--text-mute);
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Auth / Profile Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 9, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      border-radius: var(--r-lg);
+      background: #0c101b;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-top h3 { font-size: 0.96rem; font-weight: 700; }
+
+    .modal-copy {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      background: #0d111b;
-      border: 1px solid var(--line-bright);
-      color: var(--ink-main);
+      border-radius: var(--r-sm);
+      background: #0d1220;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
       transition: opacity 0.16s ease, transform 0.16s ease;
-      z-index: 50;
+      z-index: 60;
     }
 
     .toast.show {
@@ -578,154 +662,215 @@
 
     @media (max-width: 900px) {
       body { padding: 10px; }
-      .console {
+      .app-shell {
         grid-template-columns: 1fr;
         height: auto;
         min-height: 95vh;
       }
       .stage { min-height: 530px; }
       .msg { max-width: 90%; }
-      .sub-status { display: none; }
+      .header-note { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="console">
-    <aside class="frame rail" aria-label="Auto-Trade & System Telemetry">
+  <div class="app-shell">
+    <aside class="card sidebar" aria-label="Account, Roadmap & Engine">
       <div>
-        <div class="rail-head">
-          <div class="brand">
-            <span class="sigil" aria-hidden="true"></span>
-            <span class="brand-title">APEX BOT</span>
+        <div class="brand-bar">
+          <div class="brand-left">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              </svg>
+            </span>
+            <span class="brand-name">VECTRA</span>
           </div>
-          <span class="tag-soon">Soon</span>
+          <span class="pill-soon">Soon</span>
         </div>
 
-        <div class="block">
-          <div class="block-label">Build & Roadmap</div>
-          <div class="kv-list">
-            <div class="kv-row">
-              <span class="kv-k">UI Phase</span>
-              <span class="kv-v cyan">Active Focus</span>
+        <div class="group">
+          <div class="group-label">Account & Access</div>
+          <div class="profile-card">
+            <div class="avatar-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21a8 8 0 0 0-16 0" />
+                <circle cx="12" cy="8" r="4" />
+              </svg>
             </div>
-            <div class="kv-row">
-              <span class="kv-k">Backend</span>
-              <span class="kv-v warn">Coming Soon</span>
+            <div class="profile-meta">
+              <div class="profile-name" id="profileLabel">Guest Operator</div>
+              <div class="profile-sub" id="authHint">Google Sign-In UI ready</div>
             </div>
-            <div class="kv-row">
-              <span class="kv-k">Auto-Trade</span>
-              <span class="kv-v warn">Planned Soon</span>
+          </div>
+
+          <button type="button" class="google-btn" id="googleSignInBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.54-.2-2.27H12v4.51h6.47c-.28 1.5-1.12 2.77-2.38 3.62v3h3.85c2.25-2.07 3.55-5.12 3.55-8.48z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.85-3c-1.07.72-2.44 1.15-4.09 1.15-3.14 0-5.8-2.12-6.75-4.97H1.26v3.1C3.24 21.31 7.31 24 12 24z" />
+              <path fill="#FBBC05" d="M5.25 14.27c-.24-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.63H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.37l3.99-3.1z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.69 1.26 6.63l3.99 3.1c.95-2.85 3.61-4.98 6.75-4.98z" />
+            </svg>
+            <span>Sign in with Google</span>
+          </button>
+        </div>
+
+        <div class="group">
+          <div class="group-label">Roadmap Status</div>
+          <div class="stat-list">
+            <div class="stat-row">
+              <span class="stat-k">Frontend</span>
+              <span class="stat-v">Active Focus</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">Backend</span>
+              <span class="stat-v amber">Coming Soon</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">Auto-Trade</span>
+              <span class="stat-v rose">Coming Soon</span>
             </div>
           </div>
         </div>
 
-        <div class="block">
-          <div class="block-label">Auto-Trade Engine (Preview)</div>
-          <div class="switch-box">
+        <div class="group">
+          <div class="group-label">Auto-Trade Preview</div>
+          <div class="trade-box">
             <div>
-              <div class="switch-title">Execution Mode</div>
-              <div class="switch-sub" id="modeHint">Simulation / Dry-Run only</div>
+              <div class="trade-title">Execution Guard</div>
+              <div class="trade-sub" id="guardDesc">Dry-run UI preview</div>
             </div>
-            <button type="button" class="toggle-btn" id="modeToggleBtn">Dry-Run</button>
-          </div>
-
-          <div class="kv-list" style="margin-top: 8px;">
-            <div class="kv-row">
-              <span class="kv-k">Messages</span>
-              <span class="kv-v" id="msgCountVal">1</span>
-            </div>
-            <div class="kv-row">
-              <span class="kv-k">Est. Tokens</span>
-              <span class="kv-v" id="tokCountVal">~20</span>
-            </div>
+            <button type="button" class="mode-switch" id="guardBtn">Dry-Run</button>
           </div>
         </div>
       </div>
 
-      <div class="rail-foot">
-        <button type="button" class="btn-block" id="exportBtn">
-          <span>Export Log</span>
+      <div class="rail-footer">
+        <button type="button" class="btn-wide" id="exportBtn">
+          <span>Export Session</span>
           <span>.md</span>
         </button>
       </div>
     </aside>
 
-    <main class="frame stage" aria-label="Command & Chat Feed">
-      <header class="stage-top">
-        <div class="status-cluster">
-          <span class="pulse-badge">
-            <span class="pulse-dot"></span>
-            <span>FRONTEND ACTIVE • BACKEND SOON</span>
+    <main class="card stage" aria-label="Workspace Stream">
+      <header class="stage-header">
+        <div class="header-left">
+          <span class="status-chip">
+            <span class="dot"></span>
+            <span>FRONTEND FIRST • BACKEND SOON</span>
           </span>
-          <span class="sub-status">Building UI first — automated trading & backend starting soon</span>
+          <span class="header-note">Crafting UI & Google Auth layout — backend and auto-trading starting soon</span>
         </div>
-        <button type="button" class="btn-sm" id="resetBtn">Reset</button>
+
+        <div class="header-right">
+          <button type="button" class="profile-icon-btn" id="profileIconBtn" title="Profile & Sign-In" aria-label="Profile & Sign-In">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 21a8 8 0 0 0-16 0" />
+              <circle cx="12" cy="8" r="4" />
+            </svg>
+          </button>
+          <button type="button" class="btn-ghost" id="resetBtn">Reset</button>
+        </div>
       </header>
 
-      <div class="feed" id="feed" role="log" aria-live="polite"></div>
+      <div class="stream" id="stream" role="log" aria-live="polite"></div>
 
-      <div class="quick-bar" id="quickBar">
-        <button type="button" class="chip" data-cmd="Outline the auto-trading bot architecture and risk guardrails.">Auto-trade plan</button>
-        <button type="button" class="chip" data-cmd="What signals and rules should an automated bot check before execution?">Signal rules</button>
-        <button type="button" class="chip" data-cmd="Show next steps for frontend polish and upcoming backend.">Next steps</button>
+      <div class="suggestions" id="suggestions">
+        <button type="button" class="chip" data-q="Show frontend design and auth UI roadmap">UI & Auth plan</button>
+        <button type="button" class="chip" data-q="Outline upcoming backend and auto-trading milestones">Backend & Auto-Trade</button>
+        <button type="button" class="chip" data-q="Review layout structure for a US-style product">US-style layout</button>
       </div>
 
-      <div class="input-zone">
-        <form id="cmdForm">
-          <div class="input-box">
+      <div class="composer">
+        <form id="composerForm">
+          <div class="composer-box">
             <textarea
-              id="cmdInput"
+              id="promptInput"
               rows="1"
-              placeholder="Enter command or message... (Enter to send, Shift+Enter for new line)"
+              placeholder="Write a prompt to test the frontend... (Enter to send, Shift+Enter for new line)"
             ></textarea>
-            <button type="submit" class="btn-fire" id="fireBtn">Execute</button>
+            <button type="submit" class="btn-send" id="sendBtn">Send</button>
           </div>
-          <div class="meta-line">
-            <span>Shift + Enter = newline</span>
-            <span id="charMeter">0 / 4000</span>
+          <div class="composer-meta">
+            <span>Shift + Enter for new line</span>
+            <span id="charCounter">0 / 4000</span>
           </div>
         </form>
       </div>
     </main>
   </div>
 
+  <!-- Profile / Google Sign-In Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="authModalTitle">Profile & Google Sign-In</h3>
+        <button type="button" class="btn-ghost" id="closeModalBtn">Close</button>
+      </div>
+
+      <p class="modal-copy">
+        The Profile icon and Sign in with Google button are in place on the frontend. We are not wiring live OAuth yet—frontend work is our current priority, and backend + authentication will be built soon.
+      </p>
+
+      <button type="button" class="google-btn" id="modalGoogleBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.54-.2-2.27H12v4.51h6.47c-.28 1.5-1.12 2.77-2.38 3.62v3h3.85c2.25-2.07 3.55-5.12 3.55-8.48z" />
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.85-3c-1.07.72-2.44 1.15-4.09 1.15-3.14 0-5.8-2.12-6.75-4.97H1.26v3.1C3.24 21.31 7.31 24 12 24z" />
+          <path fill="#FBBC05" d="M5.25 14.27c-.24-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.63H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.37l3.99-3.1z" />
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.69 1.26 6.63l3.99 3.1c.95-2.85 3.61-4.98 6.75-4.98z" />
+        </svg>
+        <span>Continue with Google (UI Preview)</span>
+      </button>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="doneModalBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const LOG_KEY = "apex_bot_feed_v1";
-    const MAX_LEN = 4000;
+    const LOG_STORE = "vectra_frontend_log_v1";
+    const MAX_CHARS = 4000;
 
-    const feedEl = document.getElementById("feed");
-    const cmdFormEl = document.getElementById("cmdForm");
-    const cmdInputEl = document.getElementById("cmdInput");
-    const fireBtnEl = document.getElementById("fireBtn");
+    const streamEl = document.getElementById("stream");
+    const formEl = document.getElementById("composerForm");
+    const inputEl = document.getElementById("promptInput");
+    const sendBtnEl = document.getElementById("sendBtn");
     const resetBtnEl = document.getElementById("resetBtn");
-    const quickBarEl = document.getElementById("quickBar");
-    const charMeterEl = document.getElementById("charMeter");
-    const msgCountValEl = document.getElementById("msgCountVal");
-    const tokCountValEl = document.getElementById("tokCountVal");
-    const modeToggleBtnEl = document.getElementById("modeToggleBtn");
-    const modeHintEl = document.getElementById("modeHint");
+    const suggestionsEl = document.getElementById("suggestions");
+    const charCounterEl = document.getElementById("charCounter");
+    const guardBtnEl = document.getElementById("guardBtn");
+    const guardDescEl = document.getElementById("guardDesc");
     const exportBtnEl = document.getElementById("exportBtn");
+
+    const googleSignInBtn = document.getElementById("googleSignInBtn");
+    const modalGoogleBtn = document.getElementById("modalGoogleBtn");
+    const profileIconBtn = document.getElementById("profileIconBtn");
+    const authModalEl = document.getElementById("authModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const doneModalBtn = document.getElementById("doneModalBtn");
     const toastEl = document.getElementById("toast");
 
     let busy = false;
-    let dryRunArmed = false;
+    let simMode = false;
 
-    function nowClock(iso) {
+    function clock(iso) {
       const d = iso ? new Date(iso) : new Date();
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
-    function notify(text) {
-      toastEl.textContent = text;
+    function showToast(msg) {
+      toastEl.textContent = msg;
       toastEl.classList.add("show");
-      clearTimeout(notify._t);
-      notify._t = setTimeout(() => toastEl.classList.remove("show"), 1900);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    function esc(s) {
-      return String(s)
+    function esc(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -733,45 +878,39 @@
         .replace(/'/g, "&#39;");
     }
 
-    function starterLog() {
+    function initialLog() {
       return [
         {
           role: "bot",
-          sender: "APEX ENGINE",
-          text: "Frontend command interface live. We are focusing on the frontend right now, and backend + automated trading capabilities are coming soon.",
+          who: "VECTRA",
+          text: "Frontend workspace live with Profile and Google Sign-In UI. We are focusing on the frontend right now, while backend and automated trading are coming soon.",
           ts: new Date().toISOString()
         }
       ];
     }
 
-    let entries = (() => {
+    let messages = (() => {
       try {
-        const raw = JSON.parse(localStorage.getItem(LOG_KEY) || "null");
-        return Array.isArray(raw) && raw.length ? raw : starterLog();
+        const data = JSON.parse(localStorage.getItem(LOG_STORE) || "null");
+        return Array.isArray(data) && data.length ? data : initialLog();
       } catch {
-        return starterLog();
+        return initialLog();
       }
     })();
 
-    function updateStats() {
-      const chars = entries.reduce((sum, item) => sum + (item.text ? item.text.length : 0), 0);
-      msgCountValEl.textContent = String(entries.length);
-      tokCountValEl.textContent = `~${Math.max(1, Math.round(chars / 4))}`;
-    }
-
-    function drawFeed() {
-      localStorage.setItem(LOG_KEY, JSON.stringify(entries));
-      feedEl.innerHTML = entries
-        .map((m, i) => `
+    function render() {
+      localStorage.setItem(LOG_STORE, JSON.stringify(messages));
+      streamEl.innerHTML = messages
+        .map((m, idx) => `
           <article class="msg ${m.role}">
             <div class="msg-meta">
-              <span class="msg-role">${esc(m.sender)}</span>
-              <span>${nowClock(m.ts)}</span>
+              <span class="msg-who">${esc(m.who)}</span>
+              <span>${clock(m.ts)}</span>
             </div>
-            <div class="msg-body">
+            <div class="bubble">
               <div>${esc(m.text)}</div>
-              <div class="msg-foot">
-                <button type="button" class="copy-btn" data-copy="${i}">COPY</button>
+              <div class="bubble-bar">
+                <button type="button" class="copy-mini" data-copy="${idx}">Copy</button>
               </div>
             </div>
           </article>
@@ -779,125 +918,143 @@
         .join("");
 
       if (busy) {
-        feedEl.innerHTML += `
+        streamEl.innerHTML += `
           <article class="msg bot">
             <div class="msg-meta">
-              <span class="msg-role">APEX ENGINE</span>
-              <span>RUNNING</span>
+              <span class="msg-who">VECTRA</span>
+              <span>Working</span>
             </div>
-            <div class="msg-body">Processing frontend command...</div>
+            <div class="bubble">Processing frontend request...</div>
           </article>
         `;
       }
 
-      feedEl.scrollTop = feedEl.scrollHeight;
-      updateStats();
+      streamEl.scrollTop = streamEl.scrollHeight;
     }
 
-    function resizeInput() {
-      cmdInputEl.style.height = "auto";
-      cmdInputEl.style.height = Math.min(cmdInputEl.scrollHeight, 135) + "px";
-      const len = cmdInputEl.value.length;
-      charMeterEl.textContent = `${len} / ${MAX_LEN}`;
+    function autoGrow() {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 135) + "px";
+      charCounterEl.textContent = `${inputEl.value.length} / ${MAX_CHARS}`;
     }
 
-    function sendCommand(raw) {
+    function sendPrompt(raw) {
       if (busy) return;
       const text = raw.trim();
-      if (!text || text.length > MAX_LEN) return;
+      if (!text || text.length > MAX_CHARS) return;
 
-      entries.push({
+      messages.push({
         role: "user",
-        sender: "OPERATOR",
+        who: "You",
         text,
         ts: new Date().toISOString()
       });
 
-      cmdInputEl.value = "";
-      resizeInput();
+      inputEl.value = "";
+      autoGrow();
       busy = true;
-      fireBtnEl.disabled = true;
-      drawFeed();
+      sendBtnEl.disabled = true;
+      render();
 
       setTimeout(() => {
         busy = false;
-        fireBtnEl.disabled = false;
-        const tradeState = dryRunArmed ? "Paper/Simulation Preview" : "Dry-Run Standby";
-        entries.push({
+        sendBtnEl.disabled = false;
+        messages.push({
           role: "bot",
-          sender: "APEX ENGINE",
-          text: `Command queued: "${text}"\nStatus: Frontend active (${tradeState}). Backend & live auto-trading engine coming soon.`,
+          who: "VECTRA",
+          text: `Logged: "${text}"\nWe are actively building the frontend right now. Backend and automated trading are coming soon.`,
           ts: new Date().toISOString()
         });
-        drawFeed();
-        cmdInputEl.focus();
-      }, 220);
+        render();
+        inputEl.focus();
+      }, 200);
     }
 
-    cmdFormEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendCommand(cmdInputEl.value);
+    function handleGoogleUiClick() {
+      showToast("Google Sign-In UI ready — auth backend coming soon");
+    }
+
+    googleSignInBtn.addEventListener("click", handleGoogleUiClick);
+    modalGoogleBtn.addEventListener("click", handleGoogleUiClick);
+
+    profileIconBtn.addEventListener("click", () => {
+      authModalEl.classList.add("open");
     });
 
-    cmdInputEl.addEventListener("keydown", (e) => {
+    function closeAuthModal() {
+      authModalEl.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeAuthModal);
+    doneModalBtn.addEventListener("click", closeAuthModal);
+    authModalEl.addEventListener("click", (e) => {
+      if (e.target === authModalEl) closeAuthModal();
+    });
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendPrompt(inputEl.value);
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        sendCommand(cmdInputEl.value);
+        sendPrompt(inputEl.value);
       }
     });
 
-    cmdInputEl.addEventListener("input", resizeInput);
+    inputEl.addEventListener("input", autoGrow);
 
-    quickBarEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-cmd]");
-      if (!btn) return;
-      sendCommand(btn.dataset.cmd);
+    suggestionsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest("button[data-q]");
+      if (!chip) return;
+      sendPrompt(chip.dataset.q);
     });
 
-    feedEl.addEventListener("click", async (e) => {
+    streamEl.addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-copy]");
       if (!btn) return;
-      const item = entries[Number(btn.dataset.copy)];
+      const item = messages[Number(btn.dataset.copy)];
       if (!item) return;
       try {
         await navigator.clipboard.writeText(item.text);
-        notify("Copied to clipboard");
+        showToast("Copied");
       } catch {
-        notify("Copy failed");
+        showToast("Copy unavailable");
       }
     });
 
     resetBtnEl.addEventListener("click", () => {
       if (busy) return;
-      entries = starterLog();
-      drawFeed();
-      notify("Feed reset");
+      messages = initialLog();
+      render();
+      showToast("Session reset");
     });
 
-    modeToggleBtnEl.addEventListener("click", () => {
-      dryRunArmed = !dryRunArmed;
-      modeToggleBtnEl.classList.toggle("armed", dryRunArmed);
-      modeToggleBtnEl.textContent = dryRunArmed ? "Paper Sim" : "Dry-Run";
-      modeHintEl.textContent = dryRunArmed ? "Safe preview mode (no real orders)" : "Simulation / Dry-Run only";
-      notify(dryRunArmed ? "Paper Sim preview enabled" : "Dry-Run standby");
+    guardBtnEl.addEventListener("click", () => {
+      simMode = !simMode;
+      guardBtnEl.classList.toggle("sim", simMode);
+      guardBtnEl.textContent = simMode ? "Paper UI" : "Dry-Run";
+      guardDescEl.textContent = simMode ? "Simulation preview (soon)" : "Dry-run UI preview";
+      showToast(simMode ? "Paper UI preview selected" : "Dry-Run UI preview selected");
     });
 
     exportBtnEl.addEventListener("click", () => {
-      const md = entries
-        .map((m) => `## ${m.sender} (${nowClock(m.ts)})\n\n${m.text}\n`)
+      const md = messages
+        .map((m) => `### ${m.who} (${clock(m.ts)})\n\n${m.text}\n`)
         .join("\n---\n\n");
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "apex-bot-log.md";
+      a.download = "vectra-session.md";
       a.click();
       URL.revokeObjectURL(url);
-      notify("Exported .md log");
+      showToast("Exported .md");
     });
 
-    resizeInput();
-    drawFeed();
+    autoGrow();
+    render();
   </script>
 </body>
 </html>
