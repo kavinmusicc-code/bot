@@ -1,0 +1,9 @@
+﻿{
+  "name": "Terminal Bot App",
+  "short_name": "BotApp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#111827",
+  "description": "Lightweight web app structure for Terminal Bot."
+}
