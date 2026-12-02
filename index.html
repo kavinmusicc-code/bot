@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Shared Bot Workspace</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Shared Bot Workspace</h1>
+    <p>Two-access workspace layout for you and your friend.</p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button id="ownerBtn" type="button">My Access (Owner)</button>
+      <button id="friendBtn" type="button">Friend Access (Member)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h2 id="roleTitle">Select Access</h2>
+      <p id="roleDesc">Choose My Access or Friend Access above to preview the view.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Private GitHub Repo • Two-Access Web Plan</p>
+  </footer>
+
+  <script>
+    const roleTitle = document.getElementById("roleTitle");
+    const roleDesc = document.getElementById("roleDesc");
+    const ownerBtn = document.getElementById("ownerBtn");
+    const friendBtn = document.getElementById("friendBtn");
+
+    ownerBtn.addEventListener("click", () => {
+      roleTitle.textContent = "My Access (Owner View)";
+      roleDesc.textContent = "Full settings, bot config, and control over chats and logs.";
+    });
+
+    friendBtn.addEventListener("click", () => {
+      roleTitle.textContent = "Friend Access (Member View)";
+      roleDesc.textContent = "Limited workspace view and shared/personal chat access for your friend.";
+    });
+  </script>
+</body>
+</html>
