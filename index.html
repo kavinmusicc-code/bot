@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#06080f" />
+  <meta name="theme-color" content="#05070e" />
   <title>VECTRA // AI & Auto-Trade Studio</title>
   <style>
     *, *::before, *::after {
@@ -13,12 +13,12 @@
     }
 
     :root {
-      --bg: #06080f;
-      --surface: rgba(13, 17, 29, 0.86);
-      --surface-soft: rgba(255, 255, 255, 0.032);
-      --surface-hover: rgba(255, 255, 255, 0.068);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --bg: #05070e;
+      --surface: rgba(11, 15, 26, 0.78);
+      --surface-soft: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
       --focus: #60a5fa;
       --text: #f8fafc;
       --text-dim: #94a3b8;
@@ -26,8 +26,6 @@
       --brand: #2563eb;
       --brand-hover: #1d4ed8;
       --accent-rose: #f43f5e;
-      --amber: #f59e0b;
-      --emerald: #10b981;
       --r-xl: 18px;
       --r-lg: 14px;
       --r-md: 10px;
@@ -48,13 +46,101 @@
       line-height: 1.5;
       color: var(--text);
       background-color: var(--bg);
-      background-image:
-        radial-gradient(920px 480px at 14% 6%, rgba(37, 99, 235, 0.16), transparent 62%),
-        radial-gradient(820px 460px at 88% 10%, rgba(244, 63, 94, 0.11), transparent 62%);
       padding: 16px;
       display: flex;
       justify-content: center;
       align-items: center;
+    }
+
+    /* Animated Graphics Layer */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(85px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .orb-blue {
+      width: 460px;
+      height: 460px;
+      top: -110px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.55), transparent 70%);
+      animation: driftA 14s ease-in-out infinite alternate;
+    }
+
+    .orb-rose {
+      width: 420px;
+      height: 420px;
+      bottom: -120px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.48), transparent 70%);
+      animation: driftB 16s ease-in-out infinite alternate;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(96, 165, 250, 0.05),
+        rgba(244, 63, 94, 0.04),
+        transparent
+      );
+      animation: scanSweep 9s linear infinite;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(65px, 45px, 0) scale(1.12); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-60px, -40px, 0) scale(1.1); }
+    }
+
+    @keyframes scanSweep {
+      0% { transform: translateY(-20vh); }
+      100% { transform: translateY(115vh); }
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .scan-beam, .dot, .card, .msg {
+        animation: none !important;
+        transition: none !important;
+      }
+      #fxCanvas { display: none; }
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -63,6 +149,8 @@
     ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
 
     .app-shell {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 1240px;
       height: min(92vh, 880px);
@@ -74,15 +162,20 @@
 
     .card {
       background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
-      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       min-width: 0;
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    /* Left Rail */
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
     .sidebar {
       padding: 18px;
       display: flex;
@@ -109,27 +202,28 @@
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: var(--r-sm);
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(244, 63, 94, 0.25));
-      border: 1px solid rgba(147, 197, 253, 0.35);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.38), rgba(244, 63, 94, 0.3));
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.28);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
     .brand-mark svg {
-      width: 16px;
-      height: 16px;
-      color: #e2e8f0;
+      width: 17px;
+      height: 17px;
+      color: #f8fafc;
     }
 
     .brand-name {
       font-family: var(--font-mono);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
     }
 
     .pill-soon {
@@ -141,14 +235,12 @@
       padding: 3px 7px;
       border-radius: 6px;
       color: #fcd34d;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.34);
       flex-shrink: 0;
     }
 
-    .group {
-      margin-top: 14px;
-    }
+    .group { margin-top: 14px; }
 
     .group-label {
       font-family: var(--font-mono);
@@ -168,6 +260,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .profile-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
     }
 
     .avatar-circle {
@@ -182,15 +280,9 @@
       flex-shrink: 0;
     }
 
-    .avatar-circle svg {
-      width: 18px;
-      height: 18px;
-    }
+    .avatar-circle svg { width: 18px; height: 18px; }
 
-    .profile-meta {
-      min-width: 0;
-      flex: 1;
-    }
+    .profile-meta { min-width: 0; flex: 1; }
 
     .profile-name {
       font-size: 0.84rem;
@@ -224,29 +316,20 @@
       justify-content: center;
       gap: 9px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.15s ease;
     }
 
     .google-btn:hover {
       background: #f1f5f9;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.25);
     }
 
-    .google-btn:active {
-      transform: translateY(1px);
-    }
+    .google-btn:active { transform: translateY(0); }
 
-    .google-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
+    .google-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-    .stat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .stat-list { display: flex; flex-direction: column; gap: 7px; }
 
     .stat-row {
       padding: 9px 11px;
@@ -258,6 +341,12 @@
       align-items: center;
       gap: 8px;
       font-size: 0.78rem;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .stat-row:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
     }
 
     .stat-k { color: var(--text-dim); }
@@ -273,8 +362,8 @@
     .trade-box {
       padding: 10px 12px;
       border-radius: var(--r-sm);
-      background: rgba(244, 63, 94, 0.06);
-      border: 1px solid rgba(244, 63, 94, 0.24);
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.28);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -292,16 +381,17 @@
       border: 1px solid var(--border);
       border-radius: var(--r-sm);
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.18s ease;
       flex-shrink: 0;
     }
 
     button:hover {
       background: var(--surface-hover);
       border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
-    button:active { transform: translateY(1px); }
+    button:active { transform: translateY(0); }
 
     button:focus-visible,
     textarea:focus-visible,
@@ -315,21 +405,19 @@
       font-size: 0.69rem;
       padding: 5px 9px;
       border-radius: 6px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       color: #fde047;
     }
 
     .mode-switch.sim {
-      background: rgba(244, 63, 94, 0.22);
-      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(244, 63, 94, 0.25);
+      border-color: rgba(251, 113, 133, 0.6);
       color: #fecdd3;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.25);
     }
 
-    .rail-footer {
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .rail-footer { padding-top: 12px; border-top: 1px solid var(--border); }
 
     .btn-wide {
       width: 100%;
@@ -340,7 +428,6 @@
       align-items: center;
     }
 
-    /* Main Stage */
     .stage {
       display: flex;
       flex-direction: column;
@@ -375,8 +462,8 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 700;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.42);
       color: #bfdbfe;
       white-space: nowrap;
     }
@@ -386,6 +473,8 @@
       height: 7px;
       border-radius: 50%;
       background: #60a5fa;
+      box-shadow: 0 0 10px #60a5fa;
+      animation: pulseBeacon 2s ease-in-out infinite;
     }
 
     .header-note {
@@ -413,10 +502,7 @@
       color: var(--text);
     }
 
-    .profile-icon-btn svg {
-      width: 17px;
-      height: 17px;
-    }
+    .profile-icon-btn svg { width: 17px; height: 17px; }
 
     .btn-ghost {
       padding: 6px 11px;
@@ -440,6 +526,7 @@
       flex-direction: column;
       max-width: min(82%, 690px);
       gap: 5px;
+      animation: riseIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .msg.bot { align-self: flex-start; }
@@ -475,10 +562,11 @@
     }
 
     .msg.user .bubble {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(29, 78, 216, 0.28));
-      border: 1px solid rgba(147, 197, 253, 0.42);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.38), rgba(244, 63, 94, 0.24));
+      border: 1px solid rgba(147, 197, 253, 0.45);
       border-top-right-radius: 4px;
       color: #ffffff;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
     }
 
     .bubble-bar {
@@ -501,6 +589,7 @@
     .copy-mini:hover {
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
+      transform: none;
     }
 
     .suggestions {
@@ -529,7 +618,7 @@
     .composer {
       padding: 12px 18px 16px;
       border-top: 1px solid var(--border);
-      background: rgba(6, 8, 15, 0.5);
+      background: rgba(5, 7, 14, 0.55);
       flex-shrink: 0;
     }
 
@@ -539,12 +628,14 @@
       gap: 10px;
       padding: 8px 8px 8px 14px;
       border-radius: var(--r-md);
-      background: #05070d;
+      background: rgba(5, 7, 13, 0.88);
       border: 1px solid var(--border-strong);
+      transition: border-color 0.16s ease, box-shadow 0.18s ease;
     }
 
     .composer-box:focus-within {
       border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
     }
 
     textarea {
@@ -567,14 +658,14 @@
       padding: 9px 18px;
       border-radius: var(--r-sm);
       font-size: 0.84rem;
-      background: var(--brand);
-      border: 1px solid rgba(147, 197, 253, 0.35);
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 1px solid rgba(147, 197, 253, 0.45);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.32);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.38);
     }
 
     .btn-send:hover {
-      background: var(--brand-hover);
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
     }
 
     .composer-meta {
@@ -587,12 +678,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Auth / Profile Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 9, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 4, 9, 0.75);
+      backdrop-filter: blur(8px);
       display: none;
       justify-content: center;
       align-items: center;
@@ -609,7 +699,8 @@
       border-radius: var(--r-lg);
       background: #0c101b;
       border: 1px solid var(--border-strong);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+      animation: riseIn 0.2s ease-out both;
     }
 
     .modal-top {
@@ -674,6 +765,13 @@
   </style>
 </head>
 <body>
+  <div class="fx-layer" aria-hidden="true">
+    <div class="aurora-orb orb-blue"></div>
+    <div class="aurora-orb orb-rose"></div>
+    <canvas id="fxCanvas"></canvas>
+    <div class="scan-beam"></div>
+  </div>
+
   <div class="app-shell">
     <aside class="card sidebar" aria-label="Account, Roadmap & Engine">
       <div>
@@ -801,7 +899,6 @@
     </main>
   </div>
 
-  <!-- Profile / Google Sign-In Modal -->
   <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-panel">
       <div class="modal-top">
@@ -832,6 +929,80 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // Lightweight animated mesh canvas (capped particle count for smooth 4GB RAM performance)
+    (() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("fxCanvas");
+      if (reduced || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      const count = 34;
+      const points = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      for (let i = 0; i < count; i++) {
+        points.push({
+          x: Math.random() * 1200,
+          y: Math.random() * 800,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: 1.2 + Math.random() * 1.4
+        });
+      }
+
+      resizeCanvas();
+      for (const p of points) {
+        p.x = Math.random() * width;
+        p.y = Math.random() * height;
+      }
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = i % 3 === 0 ? "rgba(244, 63, 94, 0.55)" : "rgba(96, 165, 250, 0.5)";
+          ctx.fill();
+
+          for (let j = i + 1; j < points.length; j++) {
+            const q = points[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 135) * 0.14})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
     const LOG_STORE = "vectra_frontend_log_v1";
     const MAX_CHARS = 4000;
 
@@ -883,7 +1054,7 @@
         {
           role: "bot",
           who: "VECTRA",
-          text: "Frontend workspace live with Profile and Google Sign-In UI. We are focusing on the frontend right now, while backend and automated trading are coming soon.",
+          text: "Frontend workspace live with high-graphics motion, Profile icon, and Google Sign-In UI. We are focusing on the frontend right now, while backend and automated trading are coming soon.",
           ts: new Date().toISOString()
         }
       ];
